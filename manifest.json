@@ -1,0 +1,26 @@
+{
+  "name": "Cookie Lab Run: ศึกคุกกี้หนีห้องแล็บ",
+  "short_name": "Cookie Lab Run",
+  "description": "เกมวิ่งหนีสไตล์วิทยาศาสตร์ กระโดด ลอด เก็บโมเลกุล หนีห้องแล็บที่กำลังระเบิด",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape-primary",
+  "background_color": "#0a0f1e",
+  "theme_color": "#0f172a",
+  "lang": "th",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

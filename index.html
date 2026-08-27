@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>Cookie Lab Run: ศึกคุกกี้หนีห้องแล็บ</title>
+<meta name="description" content="เกมวิ่งหนีสไตล์วิทยาศาสตร์ คุกกี้นักวิทยาศาสตร์ต้องหนีออกจากห้องแล็บที่กำลังระเบิด! กระโดด ลอด เก็บโมเลกุล ทำคะแนนสูงสุด" />
+<meta name="theme-color" content="#0f172a" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Cookie Lab Run" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="app">
+
+    <!-- ===== HUD ===== -->
+    <div id="hud">
+      <div class="hud-pill" id="scorePill">
+        <span class="hud-icon">🧪</span>
+        <span id="scoreValue">0</span>
+      </div>
+      <div class="hud-pill hud-pill--ghost" id="bestPill">
+        <span class="hud-icon">🏆</span>
+        <span id="bestValue">0</span>
+      </div>
+      <div class="hud-shield" id="shieldPill">
+        <span class="hud-icon">🛡️</span>
+        <span id="shieldValue">0.0s</span>
+      </div>
+    </div>
+
+    <!-- ===== CANVAS STAGE ===== -->
+    <canvas id="stage"></canvas>
+
+    <!-- ===== START SCREEN ===== -->
+    <section id="startScreen" class="overlay">
+      <div class="overlay-card">
+        <div class="beaker-badge">
+          <div class="beaker">
+            <div class="beaker-liquid"></div>
+            <div class="bubble b1"></div>
+            <div class="bubble b2"></div>
+            <div class="bubble b3"></div>
+          </div>
+        </div>
+        <h1>COOKIE LAB RUN</h1>
+        <p class="subtitle">ศึกคุกกี้หนีห้องแล็บระเบิด</p>
+        <p class="lore">ดร.คุกกี้ทำการทดลองพลาด! ห้องแล็บกำลังจะระเบิดเป็นลูกโซ่ วิ่ง กระโดด ลอด เก็บโมเลกุลพลังงาน แล้วหนีออกไปให้ไกลที่สุดก่อนไฟลามถึงตัว</p>
+        <div class="howto">
+          <div class="howto-item"><kbd>␣</kbd><span>กระโดด</span></div>
+          <div class="howto-item"><kbd>▼</kbd><span>ลอด/สไลด์</span></div>
+          <div class="howto-item"><span class="touch-hint">แตะจอ = กระโดด · ปัดลง = สไลด์</span></div>
+        </div>
+        <button id="startBtn" class="btn-primary">เริ่มการทดลอง</button>
+      </div>
+    </section>
+
+    <!-- ===== GAME OVER SCREEN ===== -->
+    <section id="overScreen" class="overlay hidden">
+      <div class="overlay-card">
+        <div class="boom">💥</div>
+        <h1 id="overTitle">แล็บระเบิด!</h1>
+        <div class="result-row">
+          <div class="result-box">
+            <span class="result-label">ระยะทดลอง</span>
+            <span class="result-value" id="finalScore">0</span>
+          </div>
+          <div class="result-box">
+            <span class="result-label">สถิติสูงสุด</span>
+            <span class="result-value" id="finalBest">0</span>
+          </div>
+        </div>
+        <p id="newBestTag" class="new-best hidden">✨ สถิติใหม่! ✨</p>
+        <button id="retryBtn" class="btn-primary">ทดลองอีกครั้ง</button>
+      </div>
+    </section>
+
+    <!-- ===== TOUCH CONTROLS ===== -->
+    <div id="touchControls">
+      <button id="btnSlide" class="touch-btn" aria-label="สไลด์">▼<span>ลอด</span></button>
+      <button id="btnJump" class="touch-btn touch-btn--jump" aria-label="กระโดด">▲<span>กระโดด</span></button>
+    </div>
+
+    <div id="installBanner" class="install-banner hidden">
+      <span>ติดตั้งเกมไว้บนหน้าจอเพื่อเล่นแบบออฟไลน์</span>
+      <button id="installBtn">ติดตั้ง</button>
+      <button id="dismissInstall" aria-label="ปิด">✕</button>
+    </div>
+
+  </div>
+
+<script src="game.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
